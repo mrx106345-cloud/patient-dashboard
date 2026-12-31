@@ -1,0 +1,61 @@
+.lab-results-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.lab-results-table thead {
+  background-color: #f9fafb;
+}
+
+.lab-results-table th {
+  padding: 12px 16px;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 600;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.lab-results-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid #e5e7eb;
+  font-size: 14px;
+}
+
+.lab-results-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.lab-results-table tbody tr:hover {
+  background-color: #f9fafb;
+}
+
+.test-name {
+  font-weight: 600;
+  color: #111827;
+}
+
+.test-result {
+  font-weight: 600;
+  color: #074da3;
+}
+
+.test-unit {
+  color: #6b7280;
+}
+
+.test-date {
+  color: #6b7280;
+}
+
+@media (max-width: 768px) {
+  .lab-results-table {
+    font-size: 12px;
+  }
+
+  .lab-results-table th,
+  .lab-results-table td {
+    padding: 8px 12px;
+  }
+}

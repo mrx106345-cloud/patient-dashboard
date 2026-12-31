@@ -1,0 +1,15 @@
+.blood-pressure-chart .card-body {
+  padding: 20px 24px 24px;
+}
+
+.chart-container {
+  position: relative;
+  height: 300px;
+  width: 100%;
+}
+
+@media (max-width: 768px) {
+  .chart-container {
+    height: 250px;
+  }
+}
