@@ -1,8 +1,10 @@
 # Project Documentation — Patient Dashboard (project2)
 
-> **Generated:** 2026-12-31  
+> **Generated:** 2026-12-31 (updated after repository setup)  
 > **Workspace / project folder:** `D:\tmp\TEST\TEST1\TEST2\TEST3\TEST3\TEST4\TEST 5\TEST 5\tast\tast\project2`  
-> **Git repository:** No (`Is directory a git repo: no`)
+> **Git repository:** Yes (initialized locally)  
+> **Git remote (origin):** `https://github.com/mrx106345-cloud/patient-dashboard.git`  
+> **Default branch (local):** `main` (configured)
 
 This document is a comprehensive, file-by-file and behavior-by-behavior reference for the current state of this project. It is based on direct inspection of the project source, configuration, build artifacts, and installed dependency folders present in the workspace.
 
@@ -84,6 +86,8 @@ Defined in `package.json`:
 
 ```text
 project2/
+├── .git/                           # Git repository metadata (present)
+├── .gitignore                      # Git ignore rules (present)
 ├── build/                          # Production build output (present)
 │   ├── asset-manifest.json
 │   ├── index.html
@@ -95,7 +99,7 @@ project2/
 │           ├── main.ab976e3b.js
 │           ├── main.ab976e3b.js.LICENSE.txt
 │           └── main.ab976e3b.js.map
-├── node_modules/                   # Installed dependencies (present, large)
+├── node_modules/                   # Installed dependencies (present, large; ignored by git)
 ├── public/
 │   └── index.html                  # HTML shell
 ├── src/
@@ -135,8 +139,9 @@ project2/
 
 ### Notes on structure
 - `node_modules/` is present (dependency installation artifacts). It contains many packages and should generally not be manually edited.
-- `build/` is present (previous production build output).
-- There is no `src/setupTests.js`, no `public/manifest.json`, no `public/favicon.ico`, and no additional config files (e.g. no `.env`, no `jsconfig.json`, no custom webpack config) in the project root besides the files listed above.
+- `build/` is present (previous production build output). It is ignored by `.gitignore` for future commits, but the folder exists locally.
+- `.gitignore` was added to prevent committing dependencies/build artifacts and common local files.
+- There is no `src/setupTests.js`, no `public/manifest.json`, no `public/favicon.ico`, and no `.env` / `jsconfig.json` / custom webpack config in the project root besides the files listed above.
 
 ---
 
@@ -755,6 +760,7 @@ The included `README.md` is generally aligned with the project but there are som
   - `build/` directory
   - `node_modules/` directory
   - `package-lock.json`
+  - `.gitignore`
   - this documentation file
 - README does not mention:
   - API retry logic (3 attempts, 1s delay)
@@ -790,6 +796,7 @@ These are notable facts discovered during inspection (useful for maintenance):
 ## 16. Files Inventory (Project-Relevant)
 
 ### Root files
+- `.gitignore` — Git ignore rules (node_modules, build, coverage, env/local log files)
 - `package.json` — package manifest, scripts, deps, browserslist, eslint config
 - `package-lock.json` — npm lockfile (present)
 - `README.md` — original project readme
@@ -863,6 +870,44 @@ npm run build
 
 ---
 
-## 19. Documentation Scope Note
+## 19. Git / Repository State
+
+- **Git initialized:** Yes (`.git/` exists)
+- **`.gitignore`:** Present
+- **Remote:** `origin` -> `https://github.com/mrx106345-cloud/patient-dashboard.git`
+- **Branch:** `main` (tracks `origin/main` after push)
+- **Initial commit:** Created locally (`Initial commit`) and pushed to `origin/main` during this session.
+- **Local git identity configured for this repo (used for commit):**
+  - `user.name = mrx106345-cloud`
+  - `user.email = mrx106345-cloud@users.noreply.github.com`
+
+### `.gitignore` contents (current)
+```gitignore
+# dependencies
+/node_modules
+/.pnp
+.pnp.js
+
+# testing
+/coverage
+
+# production
+/build
+
+# misc
+.DS_Store
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+```
+
+---
+
+## 20. Documentation Scope Note
 
 This document covers all project source/config/build files present in the workspace and the observable project structure. The `node_modules/` directory is present but its individual package contents are not enumerated here because they are third-party dependency artifacts (thousands of files) rather than project-authored source; documenting every dependency file would be non-actionable and would obscure the actual project details.
